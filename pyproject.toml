@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-deepchart"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official LangChain integration for DeepChart by CVIL — extract calibrated numeric series, CSV, and Markdown tables from chart images and PDFs."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-  { name = "Cambridge Visual Intelligence Labs (CVIL)", email = "developers@cvil.ai" }
+  { name = "Cambridge Visual Intelligence Labs (CVIL)", email = "hello@cvil.ai" }
 ]
 keywords = [
   "langchain",
@@ -34,7 +34,7 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
-  "deepchart>=0.2.0,<1",
+  "deepchart>=0.2.1,<1",
   "langchain-core>=0.3.0,<2",
   "pydantic>=2.7,<3",
 ]

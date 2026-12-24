@@ -32,7 +32,7 @@ def _format_rate_limit(exc: RateLimitError) -> str:
     auth_url = exc.auth_md_url or "https://cvil.ai/auth.md"
     return (
         f"DeepChart rate limit reached ({exc.code}): {exc}. "
-        f"Obtain a free API key (1,000 charts/month, no credit card) via {auth_url}."
+        f"Obtain a free API key (100 charts/month, valid email required, no credit card) via {auth_url}."
     )
 
 
@@ -48,7 +48,7 @@ def _format_image_tool_text(result: ExtractResult, output_format: OutputFormat) 
         header_parts.append(f"Title: {result.title}")
     header_parts.append(f"Series: {', '.join(s.name for s in result.series) or 'none'}")
     if result.audit is not None:
-        header_parts.append(f"native_stroke_ratio={result.audit.native_stroke_ratio:.2f}")
+        header_parts.append(f"axis_calibrated={result.audit.axis_calibrated}")
     header_parts.append(f"billed_images={result.meta.billed_images}")
     return f"<!-- {' | '.join(header_parts)} -->\n{content}"
 
@@ -88,7 +88,7 @@ class ExtractChartInput(BaseModel):
     )
     include_audit: bool = Field(
         default=True,
-        description="Include axis calibration and pixel-stroke provenance metadata.",
+        description="Include axis calibration metadata and extraction warnings.",
     )
 
 
@@ -108,7 +108,7 @@ class ExtractPdfChartsInput(BaseModel):
     )
     include_audit: bool = Field(
         default=True,
-        description="Include axis calibration and pixel-stroke provenance per chart.",
+        description="Include axis calibration metadata and warnings per chart.",
     )
     include_html: bool = Field(
         default=False,
@@ -301,7 +301,7 @@ class DeepChartQuotaTool(_DeepChartBaseTool):
     name: str = "deepchart_get_quota"
     description: str = (
         "Check remaining DeepChart extraction quota, current tier, and signup link "
-        "(keyless 20/day or free 1,000/month API key)."
+        "(keyless 20/day or free 100/month API key)."
     )
     args_schema: type[BaseModel] = EmptyQuotaInput
 

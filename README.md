@@ -3,9 +3,9 @@
 Official **LangChain** & **LangGraph** integration for **DeepChart by CVIL** (`cvil.ai`) — extract calibrated numeric `(x, y)` series, CSV, and Markdown tables from chart images (`PNG`, `JPEG`, `WebP`) and multi-panel PDF reports at **$0.003 per chart** (`$0` on failed or chartless pages).
 
 - **Keyless by default:** works immediately out of the box with **20 charts/day per IP** — no API key required to try
-- **Free developer tier:** **1,000 charts/month** (no credit card) via `POST https://api.cvil.ai/v1/auth/register` ([`auth.md`](https://cvil.ai/auth.md))
-- **Verified accuracy:** `96.40%` ChartInfo mean (`99.28%` median) on `of190` · **#2 overall on ParseBench 2 pure-line charts** (`88.23` global, `92.09` single-line)
-- **Full sync + native async:** `lazy_load()` / `alazy_load()` and `_run()` / `_arun()` built on `deepchart>=0.2.0`
+- **Free developer tier:** **100 charts/month** (valid email required, no credit card) via `POST https://api.cvil.ai/v1/auth/register` ([`auth.md`](https://cvil.ai/auth.md))
+- **Verified accuracy:** `96.40%` ChartInfo mean (`99.28%` median) on 190 scientific charts · **#2 overall on ParseBench 2 pure-line charts** (`88.23` global, `92.09` single-line)
+- **Full sync + native async:** `lazy_load()` / `alazy_load()` and `_run()` / `_arun()` built on `deepchart>=0.2.1`
 
 ## Install
 
@@ -23,7 +23,7 @@ from langchain_deepchart import DeepChartLoader
 # Single chart image (local path, URL, or bytes) — works keyless!
 docs = DeepChartLoader("figure1.png").load()
 print(docs[0].page_content)      # Markdown table (or CSV/JSON via output_format="csv")
-print(docs[0].metadata["axes"])  # Calibrated axis ranges, units, and native_stroke_ratio
+print(docs[0].metadata["axes"])  # Calibrated axis ranges, units, and scale metadata
 
 # Multi-chart PDF report — emits one Document per detected chart panel
 pdf_docs = DeepChartLoader(
@@ -68,7 +68,7 @@ tools = toolkit.get_tools()
 | Tier | Quota / Price | Credit Card |
 |---|---|---|
 | **Keyless** | 20 charts / day per IP | No |
-| **Free Developer** | 1,000 charts / month | No |
+| **Free Developer** | 100 charts / month | No |
 | **Pay-As-You-Go** | **$0.003 / extracted chart** (`$3.00 / 1,000`) | Only above free tier |
 
 Failed extractions, non-chart images, and text-only PDF pages always return `billed_images = 0` and are never billed.

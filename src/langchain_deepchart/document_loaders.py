@@ -122,10 +122,9 @@ def _image_result_to_docs(
         "billed_images": result.meta.billed_images,
         "latency_ms": result.meta.latency_ms,
         "model_version": result.meta.model_version,
-        "engine_commit": result.meta.engine_commit,
     }
     if result.audit is not None:
-        metadata["native_stroke_ratio"] = result.audit.native_stroke_ratio
+        metadata["axis_calibrated"] = result.audit.axis_calibrated
         metadata["audit_warnings"] = list(result.audit.warnings)
     return [Document(page_content=_format_image_content(result, output_format), metadata=metadata)]
 
@@ -153,7 +152,6 @@ def _pdf_result_to_docs(
             "billed_images": result.meta.billed_images,
             "latency_ms": result.meta.latency_ms,
             "model_version": result.meta.model_version,
-            "engine_commit": result.meta.engine_commit,
         }
         return [
             Document(
@@ -192,12 +190,11 @@ def _pdf_result_to_docs(
             "charts_extracted": result.meta.charts_extracted,
             "billed_images": result.meta.billed_images,
             "model_version": result.meta.model_version,
-            "engine_commit": result.meta.engine_commit,
         }
         if ch.html_table is not None:
             metadata["html_table"] = ch.html_table
         if ch.audit is not None:
-            metadata["native_stroke_ratio"] = ch.audit.native_stroke_ratio
+            metadata["axis_calibrated"] = ch.audit.axis_calibrated
             metadata["audit_warnings"] = list(ch.audit.warnings)
         docs.append(
             Document(
@@ -212,7 +209,7 @@ class DeepChartLoader(BaseLoader):
     """Load calibrated numeric chart tables from images or PDFs into LangChain `Document`s.
 
     Works keyless out of the box (20 charts/day per IP) or with `DEEPCHART_API_KEY`
-    (1,000 free charts/month at `https://cvil.ai/auth.md`, then `$0.003/chart`).
+    (100 free charts/month at `https://cvil.ai/auth.md`, then `$0.003/chart`).
     """
 
     def __init__(

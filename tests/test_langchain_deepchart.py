@@ -30,7 +30,6 @@ SAMPLE_IMAGE_RESP: dict[str, Any] = {
     "series": [
         {
             "name": "ARR",
-            "source": "native_stroke",
             "color": "#0f4c81",
             "line_style": "solid",
             "point_count": 2,
@@ -41,15 +40,12 @@ SAMPLE_IMAGE_RESP: dict[str, Any] = {
     "csv": "x,ARR\n1.0,12.5\n2.0,18.0\n",
     "markdown": "| x | ARR |\n| --- | --- |\n| 1.0 | 12.5 |\n| 2.0 | 18.0 |",
     "audit": {
-        "ours_ok": True,
-        "gemini_ok": True,
-        "native_stroke_ratio": 1.0,
-        "series_sources": {"ARR": "native_stroke"},
+        "axis_calibrated": True,
+        "series_count": 1,
         "warnings": [],
     },
     "meta": {
         "model_version": "deepchart-2026-12-09",
-        "engine_commit": "7978a05",
         "latency_ms": 2100,
         "billed_images": 0,
         "unit_price_usd": 0.003,
@@ -84,7 +80,6 @@ SAMPLE_PDF_RESP: dict[str, Any] = {
             "series": [
                 {
                     "name": "Online",
-                    "source": "native_stroke",
                     "point_count": 2,
                     "points": [{"x": 2020.0, "y": 68.0}, {"x": 2022.0, "y": 71.0}],
                 }
@@ -94,10 +89,8 @@ SAMPLE_PDF_RESP: dict[str, Any] = {
             "markdown": "| x | Online |\n| --- | --- |\n| 2020.0 | 68.0 |\n| 2022.0 | 71.0 |",
             "html_table": "<table><tr><th>x</th><th>Online</th></tr></table>",
             "audit": {
-                "ours_ok": True,
-                "gemini_ok": True,
-                "native_stroke_ratio": 0.98,
-                "series_sources": {"Online": "native_stroke"},
+                "axis_calibrated": True,
+                "series_count": 1,
                 "warnings": [],
             },
         },
@@ -116,7 +109,6 @@ SAMPLE_PDF_RESP: dict[str, Any] = {
             "series": [
                 {
                     "name": "Online",
-                    "source": "native_stroke",
                     "point_count": 2,
                     "points": [{"x": 2020.0, "y": 82.0}, {"x": 2022.0, "y": 85.0}],
                 }
@@ -129,9 +121,6 @@ SAMPLE_PDF_RESP: dict[str, Any] = {
     "markdown": "## Page 1 — Germany\n| x | Online |\n\n## Page 2 — Argentina\n| x | Online |",
     "meta": {
         "model_version": "deepchart-2026-12-09",
-        "engine_commit": "7978a05",
-        "router_model": "gemini-2.5-flash",
-        "router_thinking_budget": 0,
         "latency_ms": 4200,
         "total_pages": 2,
         "pages_processed": [1, 2],
@@ -206,7 +195,7 @@ def test_loader_image_and_pdf_split_sync() -> None:
     assert "| x | ARR |" in img_doc.page_content
     assert img_doc.metadata["source_type"] == "image"
     assert img_doc.metadata["title"] == "Quarterly Revenue"
-    assert img_doc.metadata["native_stroke_ratio"] == 1.0
+    assert img_doc.metadata["axis_calibrated"] is True
     assert img_doc.metadata["axes_calibrated"] is True
 
     pdf_doc_1, pdf_doc_2 = docs[1], docs[2]
